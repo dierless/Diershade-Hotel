@@ -6,23 +6,16 @@ IT-OOPROG21 Final Project
 
 | Member | Section |
 | --- | --- |
-| Demecillo, Drake | 2E |
-| Rosal, Rudee | 2E |
+| Demecillo, Drake | BSIT-2E |
+| Rosal, Rudee | BSIT-2E |
 
 ## Features
 
 ### Cost rules
 
-### Input checks (the program shows a message instead of crashing)
+### Input checks
 
 ## How to Run
-
-Requires Java (JDK 17 or newer recommended). Open a terminal in this folder, then:
-
-```
-javac *.java
-java ReservationApp
-```
 
 ## Sample Run
 
