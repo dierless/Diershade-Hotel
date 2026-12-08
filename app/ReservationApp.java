@@ -1,3 +1,9 @@
+package app;
+
+import contracts.Reservable;
+import rooms.DeluxeRoom;
+import rooms.Room;
+import rooms.StandardRoom;
 import java.util.Scanner;
 
 public class ReservationApp
@@ -80,6 +86,20 @@ public class ReservationApp
         System.out.println("Room " + room.getRoomNumber() + " is now Reserved.");
     }
 
+    public static void checkOutRoom(Room[] rooms) {
+        int roomNumber = readInt("Enter room number to check out: ");
+        Room room = findRoom(rooms, roomNumber);
+        if (room == null) {
+            System.out.println("Room " + roomNumber + " does not exist.");
+        } else if (!room.isReserved()) {
+            System.out.println("Room " + roomNumber + " is not reserved.");
+        } else {
+            Reservable reservable = room;
+            reservable.checkOut();
+            System.out.println("Room " + roomNumber + " is now Vacant.");
+        }
+    }
+
     public static void main(String[] args) {
         Room[] rooms = new Room[12];
         rooms[0] = new StandardRoom(101, "Standard Single", 1, 800);
@@ -100,17 +120,21 @@ public class ReservationApp
         rooms[3].reserve("Carlito's Andaya");
         rooms[11].reserve("Mr. Diddy");
 
+        System.out.println("Welcome to dierhotel! Reserve your stay with us today.");
+
         int choice = -1;
         while (choice != 0) {
             System.out.println();
             System.out.println("dierhotel");
-            System.out.println("[1] View rooms  [2] Reserve a room  [0] Exit");
+            System.out.println("[1] View rooms  [2] Reserve a room  [3] Check out  [0] Exit");
             choice = readInt("Choose: ");
 
             if (choice == 1) {
                 listRooms(rooms);
             } else if (choice == 2) {
                 reserveRoom(rooms);
+            } else if (choice == 3) {
+                checkOutRoom(rooms);
             } else if (choice == 0) {
                 System.out.println("Thank you for staying at dierhotel!");
             } else {
