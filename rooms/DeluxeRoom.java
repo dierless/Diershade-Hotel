@@ -1,3 +1,5 @@
+package rooms;
+
 public class DeluxeRoom extends Room
 {
     private double breakfastFee = 150;
@@ -14,6 +16,7 @@ public class DeluxeRoom extends Room
             extraGuests = 0;
         }
         return getRatePerNight() * nights
+                + breakfastFee * guests * nights
                 + extraBedFee * extraGuests * nights;
     }
 }
