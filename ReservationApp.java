@@ -15,14 +15,90 @@ public class ReservationApp
         }
     }
 
+    public static Room findRoom(Room[] rooms, int roomNumber) {
+        for (Room room : rooms) {
+            if (room.getRoomNumber() == roomNumber) {
+                return room;
+            }
+        }
+        return null;
+    }
+
+    public static void listRooms(Room[] rooms) {
+        System.out.printf("%-5s %-16s %-4s %9s   %s%n", "Room", "Type", "Cap", "Rate", "Status");
+        for (Room room : rooms) {
+            room.displayInfo();
+        }
+    }
+
+    public static void reserveRoom(Room[] rooms) {
+        Room room;
+        while (true) {
+            int roomNumber = readInt("Enter room number (0 to cancel): ");
+            if (roomNumber == 0) {
+                return;
+            }
+            room = findRoom(rooms, roomNumber);
+            if (room == null) {
+                System.out.println("Room " + roomNumber + " does not exist.");
+            } else if (room.isReserved()) {
+                System.out.println("Room " + roomNumber + " is already reserved.");
+            } else {
+                break;
+            }
+        }
+
+        String guestName = "";
+        while (guestName.isEmpty()) {
+            System.out.print("Guest name: ");
+            guestName = input.nextLine().trim();
+        }
+
+        int guests = readInt("Number of guests: ");
+        while (guests < 1 || guests > room.getCapacity()) {
+            System.out.println("This room fits 1 to " + room.getCapacity() + " guests.");
+            guests = readInt("Number of guests: ");
+        }
+
+        int nights = readInt("Number of nights: ");
+        while (nights < 1) {
+            System.out.println("Nights must be at least 1.");
+            nights = readInt("Number of nights: ");
+        }
+
+        Reservable reservable = room;
+        reservable.reserve(guestName);
+
+        double roomCost = room.getRatePerNight() * nights;
+        double total = room.computeCost(nights, guests);
+
+        System.out.println();
+        System.out.println("Guest: " + guestName + " (" + guests + " guest/s)");
+        System.out.printf("%s x %d night/s     PHP %,.2f%n", room.getRoomType(), nights, roomCost);
+        System.out.printf("Extras (breakfast/bed)  PHP %,.2f%n", total - roomCost);
+        System.out.printf("TOTAL                   PHP %,.2f%n", total);
+        System.out.println("Room " + room.getRoomNumber() + " is now Reserved.");
+    }
+
     public static void main(String[] args) {
-        Room[] rooms = new Room[6];
-        rooms[0] = new Room(101, "Standard Single", 1, 800);
-        rooms[1] = new Room(102, "Standard Double", 2, 1200);
-        rooms[2] = new Room(103, "Standard Twin", 2, 1300);
-        rooms[3] = new Room(201, "Deluxe King", 2, 2500);
-        rooms[4] = new Room(202, "Deluxe Twin", 3, 2800);
-        rooms[5] = new Room(203, "Deluxe Family", 4, 3500);
+        Room[] rooms = new Room[12];
+        rooms[0] = new StandardRoom(101, "Standard Single", 1, 800);
+        rooms[1] = new StandardRoom(102, "Standard Double", 2, 1200);
+        rooms[2] = new StandardRoom(103, "Standard Twin", 2, 1300);
+        rooms[3] = new StandardRoom(104, "Standard Family", 4, 1800);
+        rooms[4] = new StandardRoom(105, "Standard Double", 2, 1200);
+        rooms[5] = new StandardRoom(106, "Standard Twin", 2, 1300);
+        rooms[6] = new DeluxeRoom(201, "Deluxe King", 2, 2500);
+        rooms[7] = new DeluxeRoom(202, "Deluxe Twin", 3, 2800);
+        rooms[8] = new DeluxeRoom(203, "Deluxe Family", 4, 3500);
+        rooms[9] = new DeluxeRoom(204, "Deluxe Suite", 4, 4200);
+        rooms[10] = new DeluxeRoom(205, "Deluxe King", 2, 2500);
+        rooms[11] = new DeluxeRoom(206, "Executive Suite", 5, 5200);
+
+        rooms[11] = new DeluxeRoom(207, "Executive Suite", 5, 5200);
+
+        rooms[3].reserve("Carlito's Andaya");
+        rooms[11].reserve("Mr. Diddy");
 
         int choice = -1;
         while (choice != 0) {
@@ -32,29 +108,11 @@ public class ReservationApp
             choice = readInt("Choose: ");
 
             if (choice == 1) {
-                System.out.printf("%-5s %-16s %-4s %9s   %s%n", "Room", "Type", "Cap", "Rate", "Status");
-                for (Room room : rooms) {
-                    room.displayInfo();
-                }
+                listRooms(rooms);
             } else if (choice == 2) {
-                int roomNumber = readInt("Enter room number: ");
-                boolean found = false;
-                for (Room room : rooms) {
-                    if (room.getRoomNumber() == roomNumber) {
-                        found = true;
-                        if (room.isReserved()) {
-                            System.out.println("Room " + roomNumber + " is already reserved.");
-                        } else {
-                            room.reserve();
-                            System.out.println("Room " + roomNumber + " is now Reserved.");
-                        }
-                    }
-                }
-                if (!found) {
-                    System.out.println("Room " + roomNumber + " does not exist.");
-                }
+                reserveRoom(rooms);
             } else if (choice == 0) {
-                System.out.println("Goodbye!");
+                System.out.println("Thank you for staying at dierhotel!");
             } else {
                 System.out.println("Invalid choice.");
             }
