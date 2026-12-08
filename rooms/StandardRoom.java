@@ -1,3 +1,5 @@
+package rooms;
+
 public class StandardRoom extends Room
 {
     private double extraBedFee = 250;
