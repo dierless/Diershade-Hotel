@@ -1,3 +1,7 @@
+package rooms;
+
+import contracts.Reservable;
+
 public abstract class Room implements Reservable
 {
     private int roomNumber;
