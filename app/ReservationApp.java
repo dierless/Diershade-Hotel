@@ -173,22 +173,27 @@ public class ReservationApp
         if (!listReservedRooms(rooms)) {
             return;
         }
-        int roomNumber = readInt("Select the room to be vacated (0 to return): ");
-        if (roomNumber == 0) {
-            return;
-        }
-        Room room = findRoom(rooms, roomNumber);
-        if (room == null) {
-            System.out.println("Room " + roomNumber + " does not exist.");
-        } else if (!room.isReserved()) {
-            System.out.println("Room " + roomNumber + " is not reserved.");
-        } else if (askYesNo("Confirm check out of room " + roomNumber + "? (Y/N): ")) {
-            Reservable reservable = room;
-            reservable.checkOut();
-            System.out.println("Room " + roomNumber + " is now Vacant.");
-            System.out.println("Thank you for gracing our manor with your presence.");
-        } else {
-            System.out.println("Check out cancelled.");
+        while (true) {
+            int roomNumber = readInt("Select the room to be vacated (0 to return): ");
+            if (roomNumber == 0) {
+                return;
+            }
+            Room room = findRoom(rooms, roomNumber);
+            if (room == null) {
+                System.out.println("Room " + roomNumber + " does not exist.");
+            } else if (!room.isReserved()) {
+                System.out.println("Room " + roomNumber + " is not reserved.");
+            } else {
+                if (askYesNo("Confirm check out of room " + roomNumber + "? (Y/N): ")) {
+                    Reservable reservable = room;
+                    reservable.checkOut();
+                    System.out.println("Room " + roomNumber + " is now Vacant.");
+                    System.out.println("Thank you for gracing our manor with your presence.");
+                } else {
+                    System.out.println("Check out cancelled.");
+                }
+                return;
+            }
         }
     }
 
