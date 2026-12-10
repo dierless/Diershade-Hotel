@@ -1,14 +1,26 @@
 package app;
 
 import contracts.Reservable;
+import java.util.Scanner;
 import rooms.DeluxeRoom;
 import rooms.Room;
 import rooms.StandardRoom;
-import java.util.Scanner;
 
 public class ReservationApp
 {
     static Scanner input = new Scanner(System.in);
+
+    static String line = "+----------------------------------------+";
+
+    public static void printRow(String text) {
+        System.out.printf("| %-38s |%n", text);
+    }
+
+    public static void printCenter(String text) {
+        int left = (38 - text.length()) / 2;
+        int right = 38 - text.length() - left;
+        System.out.println("| " + " ".repeat(left) + text + " ".repeat(right) + " |");
+    }
 
     public static int readInt(String message) {
         while (true) {
@@ -21,6 +33,24 @@ public class ReservationApp
         }
     }
 
+    public static boolean askYesNo(String message) {
+        String answer = "";
+        while (!answer.equals("Y") && !answer.equals("N")) {
+            System.out.print(message);
+            answer = input.nextLine().trim().toUpperCase();
+        }
+        return answer.equals("Y");
+    }
+
+    public static boolean hasDigit(String text) {
+        for (char c : text.toCharArray()) {
+            if (Character.isDigit(c)) {
+                return true;
+            }
+        }
+        return false;
+    }
+
     public static Room findRoom(Room[] rooms, int roomNumber) {
         for (Room room : rooms) {
             if (room.getRoomNumber() == roomNumber) {
@@ -31,13 +61,37 @@ public class ReservationApp
     }
 
     public static void listRooms(Room[] rooms) {
+        System.out.println(line);
+        printCenter("ROOM LIST");
+        System.out.println(line);
         System.out.printf("%-5s %-16s %-4s %9s   %s%n", "Room", "Type", "Cap", "Rate", "Status");
         for (Room room : rooms) {
             room.displayInfo();
         }
     }
 
+    public static boolean listReservedRooms(Room[] rooms) {
+        boolean found = false;
+        System.out.println(line);
+        printCenter("RESERVED ROOMS");
+        System.out.println(line);
+        for (Room room : rooms) {
+            if (room.isReserved()) {
+                if (!found) {
+                    System.out.printf("%-5s %-16s %-4s %9s   %s%n", "Room", "Type", "Cap", "Rate", "Status");
+                }
+                room.displayInfo();
+                found = true;
+            }
+        }
+        if (!found) {
+            System.out.println("No reserved rooms.");
+        }
+        return found;
+    }
+
     public static void reserveRoom(Room[] rooms) {
+        listRooms(rooms);
         Room room;
         while (true) {
             int roomNumber = readInt("Enter room number (0 to cancel): ");
@@ -58,6 +112,12 @@ public class ReservationApp
         while (guestName.isEmpty()) {
             System.out.print("Guest name: ");
             guestName = input.nextLine().trim();
+            if (guestName.isEmpty()) {
+                System.out.println("Name cannot be empty.");
+            } else if (hasDigit(guestName)) {
+                System.out.println("Name cannot contain numbers.");
+                guestName = "";
+            }
         }
 
         int guests = readInt("Number of guests: ");
@@ -72,36 +132,67 @@ public class ReservationApp
             nights = readInt("Number of nights: ");
         }
 
-        Reservable reservable = room;
-        reservable.reserve(guestName);
-
         double roomCost = room.getRatePerNight() * nights;
         double total = room.computeCost(nights, guests);
 
         System.out.println();
-        System.out.println("Guest: " + guestName + " (" + guests + " guest/s)");
-        System.out.printf("%s x %d night/s     PHP %,.2f%n", room.getRoomType(), nights, roomCost);
-        System.out.printf("Extras (breakfast/bed)  PHP %,.2f%n", total - roomCost);
-        System.out.printf("TOTAL                   PHP %,.2f%n", total);
-        System.out.println("Room " + room.getRoomNumber() + " is now Reserved.");
+        System.out.println(line);
+        printCenter("CONFIRM RESERVATION");
+        System.out.println(line);
+        printRow("Room number : " + room.getRoomNumber() + " (" + room.getRoomType() + ")");
+        printRow("Guest name  : " + guestName);
+        printRow("Nights      : " + nights);
+        printRow("Guests      : " + guests);
+        printRow("Total       : PHP " + String.format("%,.2f", total));
+        System.out.println(line);
+
+        if (!askYesNo("Confirm reservation? (Y/N): ")) {
+            System.out.println("Reservation cancelled.");
+            return;
+        }
+
+        Reservable reservable = room;
+        reservable.reserve(guestName);
+
+        System.out.println();
+        System.out.println(line);
+        printCenter("RESERVATION RECEIPT");
+        System.out.println(line);
+        printRow("Room        : " + room.getRoomNumber() + " (" + room.getRoomType() + ")");
+        printRow("Guest       : " + guestName + " (" + guests + " guest/s)");
+        printRow("Room cost   : PHP " + String.format("%,.2f", roomCost));
+        printRow("Extras      : PHP " + String.format("%,.2f", total - roomCost));
+        printRow("TOTAL       : PHP " + String.format("%,.2f", total));
+        System.out.println(line);
+        printCenter("Room " + room.getRoomNumber() + " is now Reserved.");
+        printCenter("Thank you!");
+        System.out.println(line);
     }
 
     public static void checkOutRoom(Room[] rooms) {
-        int roomNumber = readInt("Enter room number to check out: ");
+        if (!listReservedRooms(rooms)) {
+            return;
+        }
+        int roomNumber = readInt("Enter room number to check out (0 to cancel): ");
+        if (roomNumber == 0) {
+            return;
+        }
         Room room = findRoom(rooms, roomNumber);
         if (room == null) {
             System.out.println("Room " + roomNumber + " does not exist.");
         } else if (!room.isReserved()) {
             System.out.println("Room " + roomNumber + " is not reserved.");
-        } else {
+        } else if (askYesNo("Confirm check out of room " + roomNumber + "? (Y/N): ")) {
             Reservable reservable = room;
             reservable.checkOut();
             System.out.println("Room " + roomNumber + " is now Vacant.");
+        } else {
+            System.out.println("Check out cancelled.");
         }
     }
 
     public static void main(String[] args) {
-        Room[] rooms = new Room[12];
+        Room[] rooms = new Room[13];
         rooms[0] = new StandardRoom(101, "Standard Single", 1, 800);
         rooms[1] = new StandardRoom(102, "Standard Double", 2, 1200);
         rooms[2] = new StandardRoom(103, "Standard Twin", 2, 1300);
@@ -114,20 +205,29 @@ public class ReservationApp
         rooms[9] = new DeluxeRoom(204, "Deluxe Suite", 4, 4200);
         rooms[10] = new DeluxeRoom(205, "Deluxe King", 2, 2500);
         rooms[11] = new DeluxeRoom(206, "Executive Suite", 5, 5200);
-
-        rooms[11] = new DeluxeRoom(207, "Executive Suite", 5, 5200);
+        rooms[12] = new DeluxeRoom(207, "Executive Suite", 5, 5200);
 
         rooms[3].reserve("Carlito's Andaya");
         rooms[11].reserve("Mr. Diddy");
 
-        System.out.println("Welcome to dierhotel! Reserve your stay with us today.");
+        System.out.println(line);
+        printCenter("WELCOME TO");
+        printCenter("DIERSHADE MANOR");
+        printCenter("Rest well.");
+        System.out.println(line);
 
         int choice = -1;
         while (choice != 0) {
             System.out.println();
-            System.out.println("dierhotel");
-            System.out.println("[1] View rooms  [2] Reserve a room  [3] Check out  [0] Exit");
-            choice = readInt("Choose: ");
+            System.out.println(line);
+            printCenter("DIERSHADE MANOR");
+            System.out.println(line);
+            printRow("[1] View rooms");
+            printRow("[2] Reserve a room");
+            printRow("[3] Check out");
+            printRow("[0] Exit");
+            System.out.println(line);
+            choice = readInt("Enter option: ");
 
             if (choice == 1) {
                 listRooms(rooms);
@@ -136,7 +236,7 @@ public class ReservationApp
             } else if (choice == 3) {
                 checkOutRoom(rooms);
             } else if (choice == 0) {
-                System.out.println("Thank you for staying at dierhotel!");
+                System.out.println("Thank you for staying at Diershade Manor!");
             } else {
                 System.out.println("Invalid choice.");
             }
