@@ -94,7 +94,7 @@ public class ReservationApp
         listRooms(rooms);
         Room room;
         while (true) {
-            int roomNumber = readInt("Enter room number (0 to cancel): ");
+            int roomNumber = readInt("Choose your desired room (0 to return): ");
             if (roomNumber == 0) {
                 return;
             }
@@ -110,7 +110,7 @@ public class ReservationApp
 
         String guestName = "";
         while (guestName.isEmpty()) {
-            System.out.print("Guest name: ");
+            System.out.print("Name of honored guest: ");
             guestName = input.nextLine().trim();
             if (guestName.isEmpty()) {
                 System.out.println("Name cannot be empty.");
@@ -120,13 +120,13 @@ public class ReservationApp
             }
         }
 
-        int guests = readInt("Number of guests: ");
+        int guests = readInt("Number of accompanying guests: ");
         while (guests < 1 || guests > room.getCapacity()) {
             System.out.println("This room fits 1 to " + room.getCapacity() + " guests.");
-            guests = readInt("Number of guests: ");
+            guests = readInt("Number of accompanying guests: ");
         }
 
-        int nights = readInt("Number of nights: ");
+        int nights = readInt("Duration of stay: ");
         while (nights < 1) {
             System.out.println("Nights must be at least 1.");
             nights = readInt("Number of nights: ");
@@ -165,7 +165,7 @@ public class ReservationApp
         printRow("TOTAL       : PHP " + String.format("%,.2f", total));
         System.out.println(line);
         printCenter("Room " + room.getRoomNumber() + " is now Reserved.");
-        printCenter("Thank you!");
+        printCenter("We await your arrival, dear guest.");
         System.out.println(line);
     }
 
@@ -173,7 +173,7 @@ public class ReservationApp
         if (!listReservedRooms(rooms)) {
             return;
         }
-        int roomNumber = readInt("Enter room number to check out (0 to cancel): ");
+        int roomNumber = readInt("Select the room to be vacated (0 to return): ");
         if (roomNumber == 0) {
             return;
         }
@@ -186,6 +186,7 @@ public class ReservationApp
             Reservable reservable = room;
             reservable.checkOut();
             System.out.println("Room " + roomNumber + " is now Vacant.");
+            System.out.println("Thank you for gracing our manor with your presence.");
         } else {
             System.out.println("Check out cancelled.");
         }
@@ -211,9 +212,9 @@ public class ReservationApp
         rooms[11].reserve("Mr. Diddy");
 
         System.out.println(line);
-        printCenter("WELCOME TO");
-        printCenter("DIERSHADE MANOR");
-        printCenter("Rest well.");
+        printCenter("WELCOME, DEAR GUEST");
+        printCenter("TO DIERSHADE MANOR");
+        printCenter("We are delighted to have you with us.");
         System.out.println(line);
 
         int choice = -1;
@@ -222,12 +223,12 @@ public class ReservationApp
             System.out.println(line);
             printCenter("DIERSHADE MANOR");
             System.out.println(line);
-            printRow("[1] View rooms");
+            printRow("[1] Explore rooms");
             printRow("[2] Reserve a room");
             printRow("[3] Check out");
-            printRow("[0] Exit");
+            printRow("[0] Leave");
             System.out.println(line);
-            choice = readInt("Enter option: ");
+            choice = readInt("Select an option: ");
 
             if (choice == 1) {
                 listRooms(rooms);
@@ -236,7 +237,8 @@ public class ReservationApp
             } else if (choice == 3) {
                 checkOutRoom(rooms);
             } else if (choice == 0) {
-                System.out.println("Thank you for staying at Diershade Manor!");
+                System.out.println("THE MANOR BIDS YOU FAREWELL");
+                System.out.println("Until we meet again, dear guest.");
             } else {
                 System.out.println("Invalid choice.");
             }
