@@ -1,8 +1,6 @@
-# Diershade Manor - 4. Room Reservation System
+# Diershade Manor - Room Reservation System
 
-IT-OOPROG21 Final Project
-
-## Members and Section
+## Members
 
 | Member | Section |
 | --- | --- |
@@ -46,8 +44,6 @@ The program shows a message instead of crashing when the user enters:
 
 ## How to Run
 
-Requires the JDK (Java 17 or newer recommended). Open a terminal in the project folder, then:
-
 ```
 javac app/*.java contracts/*.java rooms/*.java
 java app.ReservationApp
@@ -57,73 +53,87 @@ java app.ReservationApp
 
 ```
 +----------------------------------------+
-|               WELCOME TO               |
-|            DIERSHADE MANOR             |
-|       Rest well. Stay in style.        |
+|          WELCOME, DEAR GUEST           |
+|           TO DIERSHADE MANOR           |
+| We are delighted to have you with us.  |
 +----------------------------------------+
 
 +----------------------------------------+
 |            DIERSHADE MANOR             |
 +----------------------------------------+
-| [1] View rooms                         |
+| [1] Explore rooms                      |
 | [2] Reserve a room                     |
 | [3] Check out                          |
-| [0] Exit                               |
+| [0] Leave                              |
 +----------------------------------------+
-Enter option: 2
+Select an option: 2
 +----------------------------------------+
 |               ROOM LIST                |
 +----------------------------------------+
 Room  Type             Cap       Rate   Status
 101   Standard Single  1       800.00   Vacant
-...
-207   Executive Suite  5      5200.00   Reserved (Mr. Diddy)
-Enter room number (0 to cancel): 202
-Guest name: Leo2
-Name cannot contain numbers.
-Guest name: Leo
-Number of guests: 3
-Number of nights: 3
+102   Standard Double  2      1200.00   Vacant
+103   Standard Twin    2      1300.00   Vacant
+104   Standard Family  4      1800.00   Reserved (Carlito's Andaya)
+105   Standard Double  2      1200.00   Vacant
+106   Standard Twin    2      1300.00   Vacant
+201   Deluxe King      2      2500.00   Vacant
+202   Deluxe Twin      3      2800.00   Vacant
+203   Deluxe Family    4      3500.00   Vacant
+204   Deluxe Suite     4      4200.00   Vacant
+205   Deluxe King      2      2500.00   Vacant
+206   Executive Suite  5      5200.00   Reserved (Mr. Diddy)
+207   Executive Suite  5      5200.00   Vacant
+Choose your desired room (0 to return): 204
+Name of honored guest: Dier
+Number of accompanying guests: 3
+Duration of stay: 5
 
 +----------------------------------------+
 |          CONFIRM RESERVATION           |
 +----------------------------------------+
-| Room number : 202 (Deluxe Twin)        |
-| Guest name  : Leo                      |
-| Nights      : 3                        |
+| Room number : 204 (Deluxe Suite)       |
+| Guest name  : Dier                     |
+| Nights      : 5                        |
 | Guests      : 3                        |
-| Total       : PHP 10,800.00            |
+| Total       : PHP 25,000.00            |
 +----------------------------------------+
 Confirm reservation? (Y/N): y
 
 +----------------------------------------+
 |          RESERVATION RECEIPT           |
 +----------------------------------------+
-| Room        : 202 (Deluxe Twin)        |
-| Guest       : Leo (3 guest/s)          |
-| Room cost   : PHP 8,400.00             |
-| Extras      : PHP 2,400.00             |
-| TOTAL       : PHP 10,800.00            |
+| Room        : 204 (Deluxe Suite)       |
+| Guest       : Dier (3 guest/s)         |
+| Room cost   : PHP 21,000.00            |
+| Extras      : PHP 4,000.00             |
+| TOTAL       : PHP 25,000.00            |
 +----------------------------------------+
-|       Room 202 is now Reserved.        |
-|               Thank you!               |
+|       Room 204 is now Reserved.        |
+|   We await your arrival, dear guest.   |
 +----------------------------------------+
 
 (menu shown again)
-Enter option: 3
+Select an option: 3
 +----------------------------------------+
 |             RESERVED ROOMS             |
 +----------------------------------------+
 Room  Type             Cap       Rate   Status
 104   Standard Family  4      1800.00   Reserved (Carlito's Andaya)
-202   Deluxe Twin      3      2800.00   Reserved (Leo)
-207   Executive Suite  5      5200.00   Reserved (Mr. Diddy)
-Enter room number to check out (0 to cancel): 104
-Confirm check out of room 104? (Y/N): y
-Room 104 is now Vacant.
+204   Deluxe Suite     4      4200.00   Reserved (Dier)
+206   Executive Suite  5      5200.00   Reserved (Mr. Diddy)
+Select the room to be vacated (0 to return): 206
+Confirm check out of room 206? (Y/N): y
+Room 206 is now Vacant.
+Thank you for gracing our manor with your presence.
+
+(menu shown again)
+Select an option: 0
+THE MANOR BIDS YOU FAREWELL
+Until we meet again, dear guest.
 ```
 
-## OOP Concepts Used
+## OOP Concepts
 
 | Concept | Where |
 | --- | --- |
@@ -181,15 +191,15 @@ classDiagram
 | `rooms/DeluxeRoom.java` | Subclass: cost with breakfast and extra bed fee |
 | `app/ReservationApp.java` | Main class: sample rooms, menu, reserve and check-out flow, input checks |
 
-## Member Contributions
+## Contributions
 
 | Member | Files / methods |
 | --- | --- |
-| Demecillo, Drake | `rooms/Room.java`, `rooms/StandardRoom.java`, `rooms/DeluxeRoom.java` |
+| Demecillo, Drake | `rooms/Room.java`, `rooms/StandardRoom.java`, `rooms/DeluxeRoom.java`, `README.md` |
 | Rosal, Rudee | `contracts/Reservable.java`, `ReservationApp.java` (menu, reserve and check-out, input checks) |
 
 ## Submission
 
-- Repository URL: https://github.com/dierless/dierhotel
-- Final commit link:
+- Repository URL: https://github.com/dierless/Diershade-Manor
+- Final commit link: https://github.com/dierless/Diershade-Manor/commit/075fd6f489cfcfb0b800409b1747873f7d63ff21
 - Deadline: December 10, 2026, 8:00 PM (Philippine time)
