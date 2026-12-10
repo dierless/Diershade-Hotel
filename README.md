@@ -1,4 +1,4 @@
-# dierhotel - 4. Room Reservation System
+# Diershade Manor - 4. Room Reservation System
 
 IT-OOPROG21 Final Project
 
@@ -12,11 +12,14 @@ IT-OOPROG21 Final Project
 ## Features
 
 - Menu-driven console program that repeats until the user chooses Exit
-- Welcome message when the program starts
+- Welcome banner when the program starts
+- Vertical boxed menu
 - 12 sample rooms stored in an array (Rooms 104 and 207 start Reserved)
-- **[1] View rooms**: room number, type, capacity, rate per night and status (Vacant / Reserved)
-- **[2] Reserve a room**: enter room number, guest name, number of guests and number of nights, then see a summary with the total cost
-- **[3] Check out**: turns a Reserved room back to Vacant
+- **[1] View rooms**: "ROOM LIST" title, then room number, type, capacity, rate per night and status (Vacant / Reserved)
+- **[2] Reserve a room**: shows the room list first, then asks for room number, guest name, number of guests and number of nights
+- **Confirmation**: shows room number, guest name, nights, guests and total, then asks Y/N before reserving
+- **Receipt**: boxed reservation receipt after a confirmed reservation
+- **[3] Check out**: shows the reserved rooms only, asks for the room number, then asks Y/N before checking out
 
 ### Cost rules
 
@@ -37,6 +40,9 @@ The program shows a message instead of crashing when the user enters:
 - A guest count below 1 or above the room capacity
 - Nights below 1
 - An empty guest name
+- A guest name that contains numbers
+- An answer other than Y or N at a confirmation
+- Check out when no room is reserved, or for a room that is not reserved
 
 ## How to Run
 
@@ -50,28 +56,70 @@ java app.ReservationApp
 ## Sample Run
 
 ```
-Welcome to dierhotel! Reserve your stay with us today.
++----------------------------------------+
+|               WELCOME TO               |
+|            DIERSHADE MANOR             |
+|       Rest well. Stay in style.        |
++----------------------------------------+
 
-dierhotel
-[1] View rooms  [2] Reserve a room  [3] Check out  [0] Exit
-Choose: 2
-Enter room number (0 to cancel): 104
-Room 104 is already reserved.
++----------------------------------------+
+|            DIERSHADE MANOR             |
++----------------------------------------+
+| [1] View rooms                         |
+| [2] Reserve a room                     |
+| [3] Check out                          |
+| [0] Exit                               |
++----------------------------------------+
+Enter option: 2
++----------------------------------------+
+|               ROOM LIST                |
++----------------------------------------+
+Room  Type             Cap       Rate   Status
+101   Standard Single  1       800.00   Vacant
+...
+207   Executive Suite  5      5200.00   Reserved (Mr. Diddy)
 Enter room number (0 to cancel): 202
+Guest name: Leo2
+Name cannot contain numbers.
 Guest name: Leo
 Number of guests: 3
 Number of nights: 3
 
-Guest: Leo (3 guest/s)
-Deluxe Twin x 3 night/s     PHP 8,400.00
-Extras (breakfast/bed)  PHP 2,400.00
-TOTAL                   PHP 10,800.00
-Room 202 is now Reserved.
++----------------------------------------+
+|          CONFIRM RESERVATION           |
++----------------------------------------+
+| Room number : 202 (Deluxe Twin)        |
+| Guest name  : Leo                      |
+| Nights      : 3                        |
+| Guests      : 3                        |
+| Total       : PHP 10,800.00            |
++----------------------------------------+
+Confirm reservation? (Y/N): y
 
-dierhotel
-[1] View rooms  [2] Reserve a room  [3] Check out  [0] Exit
-Choose: 3
-Enter room number to check out: 104
++----------------------------------------+
+|          RESERVATION RECEIPT           |
++----------------------------------------+
+| Room        : 202 (Deluxe Twin)        |
+| Guest       : Leo (3 guest/s)          |
+| Room cost   : PHP 8,400.00             |
+| Extras      : PHP 2,400.00             |
+| TOTAL       : PHP 10,800.00            |
++----------------------------------------+
+|       Room 202 is now Reserved.        |
+|               Thank you!               |
++----------------------------------------+
+
+(menu shown again)
+Enter option: 3
++----------------------------------------+
+|             RESERVED ROOMS             |
++----------------------------------------+
+Room  Type             Cap       Rate   Status
+104   Standard Family  4      1800.00   Reserved (Carlito's Andaya)
+202   Deluxe Twin      3      2800.00   Reserved (Leo)
+207   Executive Suite  5      5200.00   Reserved (Mr. Diddy)
+Enter room number to check out (0 to cancel): 104
+Confirm check out of room 104? (Y/N): y
 Room 104 is now Vacant.
 ```
 
