@@ -33,15 +33,6 @@ public class ReservationApp
         }
     }
 
-    public static boolean hasDigit(String text) {
-        for (char c : text.toCharArray()) {
-            if (Character.isDigit(c)) {
-                return true;
-            }
-        }
-        return false;
-    }
-
     public static Room findRoom(Room[] rooms, int roomNumber) {
         for (Room room : rooms) {
             if (room.getRoomNumber() == roomNumber) {
@@ -52,9 +43,6 @@ public class ReservationApp
     }
 
     public static void listRooms(Room[] rooms) {
-        System.out.println(line);
-        printCenter("ROOM LIST");
-        System.out.println(line);
         System.out.printf("%-5s %-16s %-4s %9s   %s%n", "Room", "Type", "Cap", "Rate", "Status");
         for (Room room : rooms) {
             room.displayInfo();
@@ -62,7 +50,6 @@ public class ReservationApp
     }
 
     public static void reserveRoom(Room[] rooms) {
-        listRooms(rooms);
         Room room;
         while (true) {
             int roomNumber = readInt("Enter room number (0 to cancel): ");
@@ -83,12 +70,6 @@ public class ReservationApp
         while (guestName.isEmpty()) {
             System.out.print("Guest name: ");
             guestName = input.nextLine().trim();
-            if (guestName.isEmpty()) {
-                System.out.println("Name cannot be empty.");
-            } else if (hasDigit(guestName)) {
-                System.out.println("Name cannot contain numbers.");
-                guestName = "";
-            }
         }
 
         int guests = readInt("Number of guests: ");
