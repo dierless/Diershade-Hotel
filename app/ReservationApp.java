@@ -10,6 +10,18 @@ public class ReservationApp
 {
     static Scanner input = new Scanner(System.in);
 
+    static String line = "+----------------------------------------+";
+
+    public static void printRow(String text) {
+        System.out.printf("| %-38s |%n", text);
+    }
+
+    public static void printCenter(String text) {
+        int left = (38 - text.length()) / 2;
+        int right = 38 - text.length() - left;
+        System.out.println("| " + " ".repeat(left) + text + " ".repeat(right) + " |");
+    }
+
     public static int readInt(String message) {
         while (true) {
             System.out.print(message);
@@ -19,6 +31,15 @@ public class ReservationApp
                 System.out.println("Please enter a number.");
             }
         }
+    }
+
+    public static boolean hasDigit(String text) {
+        for (char c : text.toCharArray()) {
+            if (Character.isDigit(c)) {
+                return true;
+            }
+        }
+        return false;
     }
 
     public static Room findRoom(Room[] rooms, int roomNumber) {
@@ -31,6 +52,9 @@ public class ReservationApp
     }
 
     public static void listRooms(Room[] rooms) {
+        System.out.println(line);
+        printCenter("ROOM LIST");
+        System.out.println(line);
         System.out.printf("%-5s %-16s %-4s %9s   %s%n", "Room", "Type", "Cap", "Rate", "Status");
         for (Room room : rooms) {
             room.displayInfo();
@@ -38,6 +62,7 @@ public class ReservationApp
     }
 
     public static void reserveRoom(Room[] rooms) {
+        listRooms(rooms);
         Room room;
         while (true) {
             int roomNumber = readInt("Enter room number (0 to cancel): ");
@@ -58,6 +83,12 @@ public class ReservationApp
         while (guestName.isEmpty()) {
             System.out.print("Guest name: ");
             guestName = input.nextLine().trim();
+            if (guestName.isEmpty()) {
+                System.out.println("Name cannot be empty.");
+            } else if (hasDigit(guestName)) {
+                System.out.println("Name cannot contain numbers.");
+                guestName = "";
+            }
         }
 
         int guests = readInt("Number of guests: ");
@@ -120,13 +151,23 @@ public class ReservationApp
         rooms[3].reserve("Carlito's Andaya");
         rooms[11].reserve("Mr. Diddy");
 
-        System.out.println("Welcome to dierhotel! Reserve your stay with us today.");
+        System.out.println(line);
+        printCenter("WELCOME TO");
+        printCenter("DIERSHADE MANOR");
+        printCenter("Rest well. Stay in style.");
+        System.out.println(line);
 
         int choice = -1;
         while (choice != 0) {
             System.out.println();
-            System.out.println("dierhotel");
-            System.out.println("[1] View rooms  [2] Reserve a room  [3] Check out  [0] Exit");
+            System.out.println(line);
+            printCenter("DIERSHADE MANOR");
+            System.out.println(line);
+            printRow("[1] View rooms");
+            printRow("[2] Reserve a room");
+            printRow("[3] Check out");
+            printRow("[0] Exit");
+            System.out.println(line);
             choice = readInt("Choose: ");
 
             if (choice == 1) {
@@ -136,7 +177,7 @@ public class ReservationApp
             } else if (choice == 3) {
                 checkOutRoom(rooms);
             } else if (choice == 0) {
-                System.out.println("Thank you for staying at dierhotel!");
+                System.out.println("Thank you for staying at Diershade Manor!");
             } else {
                 System.out.println("Invalid choice.");
             }
